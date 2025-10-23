@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameMarket - Buy & Sell Game Items, Accounts & Currency</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-gamepad"></i>
+                    <span>GameMarket</span>
+                </div>
+                
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search games, items, accounts...">
+                </div>
+                
+                <nav class="nav-links">
+                    <a href="#" class="nav-link" id="sellBtn">
+                        <i class="fas fa-tag"></i>
+                        Sell
+                    </a>
+                    <a href="#" class="nav-link" id="loginBtn">
+                        <i class="fas fa-user"></i>
+                        Login
+                    </a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <div class="content-grid">
+                <!-- Sidebar with Game Categories -->
+                <aside class="sidebar">
+                    <div class="sidebar-section">
+                        <h3 class="sidebar-title">Popular Games</h3>
+                        <div class="game-categories" id="gameCategories">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                    
+                    <div class="sidebar-section">
+                        <h3 class="sidebar-title">Offer Type</h3>
+                        <div class="filter-group">
+                            <label class="filter-checkbox">
+                                <input type="checkbox" value="items" checked>
+                                <span>Game Items</span>
+                            </label>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" value="accounts" checked>
+                                <span>Accounts</span>
+                            </label>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" value="currency" checked>
+                                <span>Currency</span>
+                            </label>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" value="boosting" checked>
+                                <span>Boosting</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="sidebar-section">
+                        <h3 class="sidebar-title">Price Range</h3>
+                        <div class="price-range">
+                            <input type="number" id="minPrice" placeholder="Min" min="0">
+                            <span>-</span>
+                            <input type="number" id="maxPrice" placeholder="Max" min="0">
+                        </div>
+                        <button class="apply-filters-btn" id="applyFilters">Apply Filters</button>
+                    </div>
+                </aside>
+
+                <!-- Product Listings -->
+                <section class="products-section">
+                    <div class="section-header">
+                        <h2 class="section-title">Latest Offers</h2>
+                        <div class="sort-controls">
+                            <label>Sort by:</label>
+                            <select id="sortSelect">
+                                <option value="newest">Newest</option>
+                                <option value="price-low">Price: Low to High</option>
+                                <option value="price-high">Price: High to Low</option>
+                                <option value="popular">Most Popular</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="products-grid" id="productsGrid">
+                        <!-- Populated by JS -->
+                    </div>
+                    
+                    <div class="no-results" id="noResults" style="display: none;">
+                        <i class="fas fa-search"></i>
+                        <p>No products found matching your criteria</p>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <button class="modal-close" id="closeModal">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <div class="auth-container">
+                <div class="auth-tabs">
+                    <button class="auth-tab active" data-tab="login">Login</button>
+                    <button class="auth-tab" data-tab="register">Register</button>
+                </div>
+                
+                <!-- Login Form -->
+                <form class="auth-form" id="loginForm">
+                    <h2>Welcome Back</h2>
+                    <p class="form-subtitle">Login to your account</p>
+                    
+                    <div class="form-group">
+                        <label>Email or Username</label>
+                        <input type="text" id="loginEmail" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="loginPassword" required>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary">Login</button>
+                    
+                    <a href="#" class="forgot-link">Forgot password?</a>
+                </form>
+                
+                <!-- Register Form -->
+                <form class="auth-form" id="registerForm" style="display: none;">
+                    <h2>Create Account</h2>
+                    <p class="form-subtitle">Join our marketplace</p>
+                    
+                    <div class="form-group">
+                        <label>Username</label>
+                        <input type="text" id="regUsername" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="regEmail" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="regPassword" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Confirm Password</label>
+                        <input type="password" id="regConfirmPassword" required>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary">Create Account</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Success!</span>
+    </div>
+
+    <script src="mock-data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
