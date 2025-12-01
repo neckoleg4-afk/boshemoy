@@ -1,116 +1,191 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GameMarket - Buy & Sell Game Items, Accounts & Currency</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <title>Game Accounts Marketplace</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/sstyles.css">
 </head>
 <body>
-    <!-- Header -->
     <header class="header">
         <div class="container">
             <div class="header-content">
                 <div class="logo">
                     <i class="fas fa-gamepad"></i>
-                    <span>GameMarket</span>
+                    GameMarket
                 </div>
                 
                 <div class="search-bar">
                     <i class="fas fa-search"></i>
-                    <input type="text" id="searchInput" placeholder="Search games, items, accounts...">
+                    <input type="text" id="searchInput" placeholder="Поиск аккаунтов...">
                 </div>
-                
-                <nav class="nav-links">
-                    <a href="#" class="nav-link" id="sellBtn">
-                        <i class="fas fa-tag"></i>
-                        Sell
-                    </a>
-                    <a href="#" class="nav-link" id="loginBtn">
-                        <i class="fas fa-user"></i>
-                        Login
-                    </a>
-                </nav>
+<div class="nav-links">
+    <a href="#" class="nav-link" id="sellBtn">
+        <i class="fas fa-plus-circle"></i>
+        Продать
+    </a>
+    <div class="user-menu-container">
+        <div class="nav-link user-toggle" id="userToggle">
+            <i class="fas fa-user" id="userIcon"></i>
+            <span id="userName">Войти</span>
+            <i class="fas fa-chevron-down" style="font-size: 12px; margin-left: 5px;"></i>
+        </div>
+        <div class="user-menu" id="userMenu">
+            <div class="menu-item" onclick="openMyChats()">
+                <i class="fas fa-comments"></i>
+                Мои чаты
+            </div>
+            <div class="menu-item" onclick="openMyAccounts()">
+                <i class="fas fa-list"></i>
+                Мои объявления
+            </div>
+            <div class="menu-item" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i>
+                Выйти
+            </div>
+        </div>
+    </div>
+</div>
             </div>
         </div>
     </header>
 
-    <!-- Main Content -->
     <main class="main-content">
         <div class="container">
             <div class="content-grid">
-                <!-- Sidebar with Game Categories -->
                 <aside class="sidebar">
                     <div class="sidebar-section">
-                        <h3 class="sidebar-title">Popular Games</h3>
+                        <div class="sidebar-title">Популярные игры</div>
                         <div class="game-categories" id="gameCategories">
-                            <!-- Populated by JS -->
+             
                         </div>
                     </div>
-                    
                     <div class="sidebar-section">
-                        <h3 class="sidebar-title">Offer Type</h3>
-                        <div class="filter-group">
+                        <div class="sidebar-title">Тип предложения</div>
+                        <div class="filter-checkboxes">
                             <label class="filter-checkbox">
-                                <input type="checkbox" value="items" checked>
-                                <span>Game Items</span>
+                                <input type="checkbox" value="account">
+                                <span>Аккаунты</span>
                             </label>
                             <label class="filter-checkbox">
-                                <input type="checkbox" value="accounts" checked>
-                                <span>Accounts</span>
+                                <input type="checkbox" value="items">
+                                <span>Предметы/Скины</span>
                             </label>
                             <label class="filter-checkbox">
-                                <input type="checkbox" value="currency" checked>
-                                <span>Currency</span>
+                                <input type="checkbox" value="currency">
+                                <span>Валюта</span>
                             </label>
                             <label class="filter-checkbox">
-                                <input type="checkbox" value="boosting" checked>
-                                <span>Boosting</span>
+                                <input type="checkbox" value="boosting">
+                                <span>Бустинг</span>
+                            </label>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" value="other">
+                                <span>Другое</span>
                             </label>
                         </div>
                     </div>
-                    
                     <div class="sidebar-section">
-                        <h3 class="sidebar-title">Price Range</h3>
+                        <div class="sidebar-title">Ценовой диапазон</div>
                         <div class="price-range">
-                            <input type="number" id="minPrice" placeholder="Min" min="0">
+                            <input type="number" id="minPrice" placeholder="Мин ₽" min="0" step="1">
                             <span>-</span>
-                            <input type="number" id="maxPrice" placeholder="Max" min="0">
+                            <input type="number" id="maxPrice" placeholder="Макс ₽" min="0" step="1">
                         </div>
-                        <button class="apply-filters-btn" id="applyFilters">Apply Filters</button>
+                        <button class="apply-filters-btn" id="applyFilters">
+                            <i class="fas fa-filter"></i>
+                            Применить фильтры
+                        </button>
+                        <button class="clear-filters-btn" id="clearFilters">
+                            <i class="fas fa-times"></i>
+                            Сбросить фильтры
+                        </button>
                     </div>
                 </aside>
-
-                <!-- Product Listings -->
                 <section class="products-section">
                     <div class="section-header">
-                        <h2 class="section-title">Latest Offers</h2>
+                        <h1 class="section-title">Аккаунты для продажи</h1>
                         <div class="sort-controls">
-                            <label>Sort by:</label>
+                            <label for="sortSelect">Сортировка:</label>
                             <select id="sortSelect">
-                                <option value="newest">Newest</option>
-                                <option value="price-low">Price: Low to High</option>
-                                <option value="price-high">Price: High to Low</option>
-                                <option value="popular">Most Popular</option>
+                                <option value="newest">Сначала новые</option>
+                                <option value="oldest">Сначала старые</option>
+                                <option value="price-low">Цена: по возрастанию</option>
+                                <option value="price-high">Цена: по убыванию</option>
                             </select>
                         </div>
                     </div>
-                    
                     <div class="products-grid" id="productsGrid">
-                        <!-- Populated by JS -->
+
                     </div>
-                    
+
                     <div class="no-results" id="noResults" style="display: none;">
                         <i class="fas fa-search"></i>
-                        <p>No products found matching your criteria</p>
+                        <h3>Аккаунты не найдены</h3>
+                        <p>Попробуйте изменить фильтры или будьте первым, кто добавит аккаунт!</p>
                     </div>
                 </section>
             </div>
         </div>
     </main>
 
-    <!-- Login Modal -->
+    <!-- Модальное окно сообщений для покупателя -->
+    <div class="modal" id="messagesModal">
+        <div class="modal-content messages-modal-content">
+            <button class="modal-close" id="closeMessagesModal">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <div class="messages-modal" id="messagesModalContent">
+                <!-- Контент будет заполняться JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно чатов для продавца -->
+    <div class="modal" id="sellerChatModal">
+        <div class="modal-content messages-modal-content">
+            <button class="modal-close" id="closeSellerChatModal">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="messages-modal" id="sellerChatModalContent">
+                <!-- Контент будет заполняться JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно моих чатов -->
+    <div class="modal" id="myChatsModal">
+        <div class="modal-content">
+            <button class="modal-close" id="closeMyChatsModal">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-header">
+                <h2>Мои чаты</h2>
+            </div>
+            <div class="chat-partners-list" id="chatPartnersList">
+                <!-- Список чатов будет здесь -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно моих объявлений -->
+    <div class="modal" id="myAccountsModal">
+        <div class="modal-content">
+            <button class="modal-close" id="closeMyAccountsModal">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-header">
+                <h2>Мои объявления</h2>
+            </div>
+            <div class="my-accounts-list" id="myAccountsList">
+                <!-- Список объявлений будет здесь -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно входа/регистрации -->
     <div class="modal" id="loginModal">
         <div class="modal-content">
             <button class="modal-close" id="closeModal">
@@ -119,37 +194,38 @@
             
             <div class="auth-container">
                 <div class="auth-tabs">
-                    <button class="auth-tab active" data-tab="login">Login</button>
-                    <button class="auth-tab" data-tab="register">Register</button>
+                    <button class="auth-tab active" data-tab="login">
+                        <i class="fas fa-sign-in-alt"></i>
+                        Войти
+                    </button>
+                    <button class="auth-tab" data-tab="register">
+                        <i class="fas fa-user-plus"></i>
+                        Регистрация
+                    </button>
                 </div>
-                
-                <!-- Login Form -->
                 <form class="auth-form" id="loginForm">
-                    <h2>Welcome Back</h2>
-                    <p class="form-subtitle">Login to your account</p>
+                    <h2>Добро пожаловать</h2>
+                    <p class="form-subtitle">Войдите в свой аккаунт</p>
                     
                     <div class="form-group">
-                        <label>Email or Username</label>
+                        <label>Email или логин</label>
                         <input type="text" id="loginEmail" required>
                     </div>
                     
                     <div class="form-group">
-                        <label>Password</label>
+                        <label>Пароль</label>
                         <input type="password" id="loginPassword" required>
                     </div>
                     
-                    <button type="submit" class="btn-primary">Login</button>
+                    <button type="submit" class="btn-primary">Войти</button>
                     
-                    <a href="#" class="forgot-link">Forgot password?</a>
                 </form>
-                
-                <!-- Register Form -->
                 <form class="auth-form" id="registerForm" style="display: none;">
-                    <h2>Create Account</h2>
-                    <p class="form-subtitle">Join our marketplace</p>
+                    <h2>Создать аккаунт</h2>
+                    <p class="form-subtitle">Присоединяйтесь к нашему маркетплейсу</p>
                     
                     <div class="form-group">
-                        <label>Username</label>
+                        <label>Имя пользователя</label>
                         <input type="text" id="regUsername" required>
                     </div>
                     
@@ -159,28 +235,75 @@
                     </div>
                     
                     <div class="form-group">
-                        <label>Password</label>
+                        <label>Пароль</label>
                         <input type="password" id="regPassword" required>
                     </div>
                     
                     <div class="form-group">
-                        <label>Confirm Password</label>
+                        <label>Подтвердите пароль</label>
                         <input type="password" id="regConfirmPassword" required>
                     </div>
                     
-                    <button type="submit" class="btn-primary">Create Account</button>
+                    <button type="submit" class="btn-primary">Создать аккаунт</button>
                 </form>
             </div>
         </div>
     </div>
 
-    <!-- Toast Notification -->
-    <div class="toast" id="toast">
-        <i class="fas fa-check-circle"></i>
-        <span id="toastMessage">Success!</span>
+    <!-- Модальное окно продажи аккаунта -->
+    <div class="modal" id="loginModal23">
+        <div class="modal-content">
+            <button class="modal-close" id="closeModal23">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="auth-container">
+                 <form class="sell-form" id="sellform">
+                    <h2>Продать аккаунт</h2>
+                    
+                    <div class="form-group">
+                        <label>Название</label>
+                        <input type="text" id="titleAcc" required placeholder="Введите название аккаунта">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Описание</label>
+                        <textarea id="DescriptionAcc" required placeholder="Опишите ваш аккаунт" rows="3"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Цена (₽)</label>
+                        <input type="number" id="PriceAcc" required placeholder="0" min="1" step="1">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Игра</label>
+                        <input type="text" id="GameAcc" required placeholder="Например: Valorant, CS:GO, LoL">
+                    </div>
+                    
+                    <button type="submit" class="btn-primary">Создать объявление</button>
+                </form>
+            </div>
+        </div>
     </div>
 
-    <script src="mock-data.js"></script>
-    <script src="script.js"></script>
+    <!-- Модальное окно деталей аккаунта -->
+    <div class="modal" id="accountDetailsModal">
+        <div class="modal-content">
+            <button class="modal-close" id="closeAccountDetails">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <div class="account-details" id="accountDetailsContent">
+            </div>
+        </div>
+    </div>
+
+    <!-- Уведомления -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage"></span>
+    </div>
+
+    <script src="/static/sscript.js"></script>
 </body>
 </html>
